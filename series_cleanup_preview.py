@@ -2,7 +2,7 @@ import requests, datetime
 
 # ---------- Configuration ----------
 SONARR_URL    = "http://192.168.100.219:30027"
-API_KEY       = "4d1e0b6a91694e8ab8850805b3d3cc5e"
+API_KEY       = "exampleapikey1234567890"
 HEADERS       = {"X-Api-Key": API_KEY}
 DELETION_DAYS = 60          # ≈ 2 months
 API           = f"{SONARR_URL}/api/v3"   # Sonarr v4 uses the v3 API

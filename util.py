@@ -1,11 +1,15 @@
+import re
 from datetime import datetime, timezone
 
 
 def parse_dt(value):
-    """Parse a Sonarr ISO timestamp (with trailing 'Z') into an aware datetime."""
+    """Parse a Sonarr/Radarr ISO timestamp into an aware datetime."""
     if not value:
         return None
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    value = value.replace("Z", "+00:00")
+    # Python 3.10 only supports up to 6 fractional digits; truncate any excess
+    value = re.sub(r"(\.\d{6})\d+", r"\1", value)
+    return datetime.fromisoformat(value)
 
 
 def human_size(num_bytes):

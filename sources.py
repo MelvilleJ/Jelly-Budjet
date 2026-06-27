@@ -1,9 +1,3 @@
-"""Registry of media sources (Sonarr / Radarr).
-
-Both run the same `/api/v3` API; they differ only in the file endpoint name and
-the shape of their webhook payloads. A source is only registered if its API key
-(and, for Radarr, its URL) is configured.
-"""
 from dataclasses import dataclass
 
 import config

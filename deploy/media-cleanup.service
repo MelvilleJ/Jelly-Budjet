@@ -5,9 +5,9 @@ After=network.target
 [Service]
 Type=exec
 User=media-cleanup
-WorkingDirectory=/opt/media-cleanup
-EnvironmentFile=/opt/media-cleanup/.env
-ExecStart=/opt/media-cleanup/.venv/bin/uvicorn webhook_server:app --host 0.0.0.0 --port 8000
+WorkingDirectory=~/Jelly-Budget
+EnvironmentFile=~/Jelly-Budget/.env
+ExecStart=~/Jelly-Budget/.venv/bin/uvicorn webhook_server:app --host 0.0.0.0 --port 8000
 Restart=on-failure
 RestartSec=5
 
